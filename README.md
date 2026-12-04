@@ -104,5 +104,5 @@ ConnectionStrings__DefaultConnection="Host=localhost" dotnet ef dbcontext script
 
 - Leia o [`AGENTS.md`](AGENTS.md) antes de criar uma migration: regras (não apagar dados, tabela nova com RLS, nomes iguais aos do Entity Framework) e combinados da equipe. O `CLAUDE.md` só aponta para ele.
 - **Ordem de publicação** de uma mudança que mexe em tabela: migration aqui (`npx supabase db push`) → API → site.
-- **Pendente:** aplicar `20261113000100_privilegios_padrao.sql` (reforço: tabela nova já nasce fechada para a Data API do Supabase) e, se ainda não foi, `20261113000000_confirmar_email.sql`. `npx supabase migration list --linked` mostra o que já está no Supabase.
+- **Conferir (dez/2026):** `20261116000000_revisao_tipo_anki.sql` precisa estar aplicada, porque a API publicada em 02/12/2026 lê a coluna `"ReviewEase"` (sem ela, as fichas de quem está logado não carregam). Também `20261113000100_privilegios_padrao.sql` (reforço: tabela nova já nasce fechada para a Data API do Supabase) e `20261113000000_confirmar_email.sql`. `npx supabase migration list --linked` mostra o que já está no Supabase.
 - **Conferir o RLS no Supabase** (SQL Editor): `SELECT relname, relrowsecurity FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r';` Todas as linhas devem ter `true`. Uma tabela criada à mão pelo painel fica fora das migrations.
